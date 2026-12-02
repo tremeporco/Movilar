@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
@@ -21,7 +22,10 @@ async function main() {
       where: {
         nome: equipamento.nome,
         categoria: equipamento.categoria,
-        deletedAt: null
+        OR: [
+          { deletedAt: null },
+          { deletedAt: { isSet: false } }
+        ]
       }
     })
 

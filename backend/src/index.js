@@ -1,5 +1,6 @@
 // src/index.js
 // Só monta o app: middlewares globais, routers e middleware de erro.
+import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
 import equipamentosRouter from './routes/equipamentos.routes.js'

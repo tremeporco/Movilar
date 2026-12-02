@@ -2,17 +2,27 @@ import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 
-export const equipamentosModel = {
-async findAll(page, limit, q, sort, order) {  const skip = (page - 1) * limit
-const where = {
-  deletedAt: null,
-  ...(q && {
-    OR: [
-      { nome: { contains: q, mode: 'insensitive' } },
-      { categoria: { contains: q, mode: 'insensitive' } }
-    ]
-  })
+const filtroAtivo = {
+  OR: [
+    { deletedAt: null },
+    { deletedAt: { isSet: false } }
+  ]
 }
+
+export const equipamentosModel = {
+async findAll(page, limit, q, sort, order) {
+  const skip = (page - 1) * limit
+  const where = {
+    AND: [
+      filtroAtivo,
+      ...(q ? [{
+        OR: [
+          { nome: { contains: q, mode: 'insensitive' } },
+          { categoria: { contains: q, mode: 'insensitive' } }
+        ]
+      }] : [])
+    ]
+  }
 
   const [equipamentos, total] = await Promise.all([
     prisma.equipamento.findMany({
@@ -37,19 +47,19 @@ const where = {
 
   async findById(id) {
     return prisma.equipamento.findFirst({
-      where: { id, deletedAt: null }
+      where: { id, ...filtroAtivo }
     })
   },
 
   async create(data) {
     return prisma.equipamento.create({
-      data
+      data: { ...data, deletedAt: null }
     })
   },
 
   async delete(id) {
     const equipamento = await prisma.equipamento.findFirst({
-      where: { id, deletedAt: null }
+      where: { id, ...filtroAtivo }
     })
 
     if (!equipamento) return null
@@ -62,7 +72,7 @@ const where = {
 
   async update(id, data) {
     const equipamento = await prisma.equipamento.findFirst({
-      where: { id, deletedAt: null }
+      where: { id, ...filtroAtivo }
     })
 
     if (!equipamento) return null
@@ -75,7 +85,7 @@ const where = {
 
   async patch(id, data) {
     const equipamento = await prisma.equipamento.findFirst({
-      where: { id, deletedAt: null }
+      where: { id, ...filtroAtivo }
     })
 
     if (!equipamento) return null
