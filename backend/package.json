@@ -1,0 +1,33 @@
+{
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "prisma": "^6.19.0",
+    "zod": "^4.6.7"
+  },
+  "name": "projeto-ptas",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+"scripts": {
+  "start": "node src/index.js",
+  "dev": "nodemon src/index.js",
+  "seed": "node prisma/seed.js"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tremeporco/Projeto-Ptas.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/tremeporco/Projeto-Ptas/issues"
+  },
+  "homepage": "https://github.com/tremeporco/Projeto-Ptas#readme",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

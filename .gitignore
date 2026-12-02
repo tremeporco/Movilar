@@ -1,0 +1,7 @@
+﻿node_modules/
+.env
+.git-backup/
+backend/skills/
+backend/skills-lock.json
+backend/.claude/
+backend/.windsurf/

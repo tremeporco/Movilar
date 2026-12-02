@@ -1,0 +1,31 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Equipamento {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  nome      String
+  categoria String
+  preco     Float
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  @@map("equipamentos")
+}
+
+model User {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  nome      String
+  email     String    @unique
+  senha     String
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+}
