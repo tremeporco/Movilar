@@ -6,7 +6,6 @@ function App() {
     <div className="aplicativo">
       <header className="cabecalho">
         <div className="marca">
-          <span className="simbolo" aria-hidden="true">M</span>
           <span>MoviLar</span>
         </div>
         <p className="subtitulo">Cuidado e mobilidade</p>

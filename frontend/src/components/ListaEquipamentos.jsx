@@ -1,5 +1,5 @@
 
-function ListaEquipamentos({ equipamentos, onEditar, onExcluir }) {
+function ListaEquipamentos({ equipamentos, onEditar, onExcluir, excluindoId = null }) {
   return (
     <ul className="lista-equipamentos">
       {equipamentos.map(e => (
@@ -14,8 +14,13 @@ function ListaEquipamentos({ equipamentos, onEditar, onExcluir }) {
             <button className="botao botao-secundario" type="button" onClick={() => onEditar(e)}>
               Editar
             </button>
-            <button className="botao botao-excluir" type="button" onClick={() => onExcluir(e._id)}>
-              Excluir
+            <button
+              className="botao botao-excluir"
+              type="button"
+              disabled={excluindoId !== null}
+              onClick={() => onExcluir(e._id)}
+            >
+              {excluindoId === e._id ? 'Excluindo...' : 'Excluir'}
             </button>
           </div>
         </li>

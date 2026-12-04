@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import CadastrarEquipamentos from './CadastrarEquipamentos'
 import ListaEquipamentos from './ListaEquipamentos'
 import EditarEquipamento from './EditarEquipamento'
@@ -13,6 +13,8 @@ export default function BuscarEquipamentos() {
 const [editando, setEditando] = useState(null)  
 const [busca, setBusca] = useState('')
 const [filtro, setFiltro] = useState('')
+const [excluindoId, setExcluindoId] = useState(null)
+const exclusaoEmAndamento = useRef(false)
 
   useEffect(() => {
     const controle = new AbortController()  // cria um controle
@@ -48,13 +50,21 @@ setEquipamentos(resposta.data)
 
   // Exclui o equipamento pelo id
   async function excluirEquipamento(id) {
+    if (exclusaoEmAndamento.current) return
+
+    exclusaoEmAndamento.current = true
+    setExcluindoId(id)
+
     try {
- await apiDelete(`/equipamentos/${id}`)
+      await apiDelete(`/equipamentos/${id}`)
 
       // Remove o equipamento da lista usando filter
       setEquipamentos(prev => prev.filter(e => e._id !== id))
     } catch (e) {
       setErro(e.message)
+    } finally {
+      exclusaoEmAndamento.current = false
+      setExcluindoId(null)
     }
   }
 
@@ -123,6 +133,7 @@ const equipamentosFiltrados = filtrarEquipamentos(equipamentos, filtro)
             equipamentos={equipamentosFiltrados}
             onEditar={editarEquipamento}
             onExcluir={excluirEquipamento}
+            excluindoId={excluindoId}
           />
         )}
       </section>
