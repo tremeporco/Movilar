@@ -42,7 +42,7 @@ O corpo de criação e atualização completa é JSON:
 }
 ```
 
-`preco` deve ser um número maior que zero. O CORS está configurado para `http://localhost:5173`.
+`preco` deve ser um número maior que zero. O CORS permite as origens `http://localhost:5173` e `http://127.0.0.1:5173`.
 
 | Método | Rota | Corpo | Resposta de sucesso | Erros principais |
 |---|---|---|---|---|
@@ -67,16 +67,14 @@ As respostas de erro usam o mesmo formato:
 
 ## Exemplo de documento MongoDB
 
-Um documento armazenado na coleção `equipamentos` tem este formato. O `_id` é gerado como ObjectId pelo MongoDB/Prisma:
+Exemplo real retornado por `GET /api/v1/equipamentos?page=1&limit=1`:
 
 ```json
 {
-  "_id": "674a1b2c3d4e5f60718293a4",
-  "nome": "Cadeira de rodas manual",
-  "categoria": "Mobilidade",
-  "preco": 25,
-  "createdAt": "2026-12-02T12:00:00.000Z",
-  "deletedAt": null
+  "_id": "6b10c1c16288e99011b208b4",
+  "nome": "Andador 3x3",
+  "categoria": "Articulados",
+  "preco": 14
 }
 ```
 
@@ -110,4 +108,4 @@ npm run seed
 
 ## Integração com o frontend PTAC4
 
-O frontend usa `http://localhost:3000/api/v1` como base URL e consome `/equipamentos`. Cada item contém `_id`, `nome`, `categoria` e `preco`; a listagem retorna `{ data, meta }`. O navegador do frontend roda em `http://localhost:5173`, origem permitida pelo CORS.
+O frontend usa `http://localhost:3000/api/v1` como base URL e consome `/equipamentos`. Cada item contém `_id`, `nome`, `categoria` e `preco`; a listagem retorna `{ data, meta }`. O CORS permite os endereços do frontend `http://localhost:5173` e `http://127.0.0.1:5173`.
