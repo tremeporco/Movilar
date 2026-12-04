@@ -63,58 +63,70 @@ setEquipamentos(resposta.data)
   setEditando(equipamento)
 }
 
-  if (carregando) return <p>Carregando...</p>
-  if (erro) return <p>Erro: {erro}</p>
+  if (carregando) return <p className="carregando">Carregando catálogo...</p>
+  if (erro) return <p className="erro-pagina" role="alert">Erro: {erro}</p>
 
 const equipamentosFiltrados = filtrarEquipamentos(equipamentos, filtro)
  return (
-  <>
-    <CadastrarEquipamentos onCriado={adicionarEquipamento} />
+    <div className="layout">
+      <aside className="lateral">
+        <CadastrarEquipamentos onCriado={adicionarEquipamento} />
 
-<div>
-  <input
-    type="text"
-    placeholder="Buscar equipamento pelo nome"
-    value={busca}
-    onChange={(e) => setBusca(e.target.value)}
-  />
+        <section className="painel painel-busca" aria-labelledby="search-title">
+          <h2 id="search-title">Buscar equipamento</h2>
+          <label className="campo" htmlFor="equipment-search">
+            Nome do equipamento
+          </label>
+          <div className="controles-busca">
+            <input
+              id="equipment-search"
+              type="text"
+              placeholder="Ex.: cadeira de rodas"
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+            />
+            <button className="botao botao-principal" type="button" onClick={() => setFiltro(busca)}>
+              Buscar
+            </button>
+            <button className="botao botao-secundario" type="button" onClick={() => {
+              setBusca('')
+              setFiltro('')
+            }}>
+              Limpar
+            </button>
+          </div>
+        </section>
+      </aside>
 
-  <button onClick={() => setFiltro(busca)}>
-    Buscar
-  </button>
+      <section className="resultados" aria-labelledby="equipment-list-title">
+        <div className="titulo-resultados">
+          <h2 id="equipment-list-title">Equipamentos disponíveis</h2>
+        </div>
 
-  <button onClick={() => {
-    setBusca('')
-    setFiltro('')
-  }}>
-    Limpar
-  </button>
-</div>
+        {editando && (
+          <EditarEquipamento
+            equipamento={editando}
+            onSalvar={(equipamentoAtualizado) => {
+              setEquipamentos(prev => prev.map(e =>
+                e._id === equipamentoAtualizado._id ? equipamentoAtualizado : e
+              ))
+              setEditando(null)
+            }}
+            onCancelar={() => setEditando(null)}
+          />
+        )}
 
-    {editando && (
-      <EditarEquipamento
-        equipamento={editando}
-        onSalvar={(equipamentoAtualizado) => {
-          // Atualiza o equipamento na lista usando map
-          setEquipamentos(prev => prev.map(e =>
-            e._id === equipamentoAtualizado._id ? equipamentoAtualizado : e
-          ))
-          setEditando(null)
-        }}
-        onCancelar={() => setEditando(null)}
-      />
-    )}
-
-{equipamentosFiltrados.length === 0 ? (
-  <p>Nenhum equipamento encontrado.</p>
-) : (
-  <ListaEquipamentos
-    equipamentos={equipamentosFiltrados}
-    onEditar={editarEquipamento}
-    onExcluir={excluirEquipamento}
-  />
-)}
-  </>
+        {equipamentosFiltrados.length === 0 ? (
+          <p className="vazio">Nenhum equipamento encontrado.</p>
+        ) : (
+          <ListaEquipamentos
+            equipamentos={equipamentosFiltrados}
+            onEditar={editarEquipamento}
+            onExcluir={excluirEquipamento}
+          />
+        )}
+      </section>
+    </div>
 )
 }
 

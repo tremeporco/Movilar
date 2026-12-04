@@ -18,8 +18,11 @@ describe('ListaEquipamentos', () => {
       />
     )
 
-    expect(screen.getByText('Cadeira de rodas (Mobilidade) - R$ 20')).toBeInTheDocument()
-    expect(screen.getByText('Muletas (Mobilidade) - R$ 10')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Cadeira de rodas' })).toBeInTheDocument()
+    expect(screen.getAllByText('Mobilidade')).toHaveLength(2)
+    expect(screen.getByText('R$ 20')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Muletas' })).toBeInTheDocument()
+    expect(screen.getByText('R$ 10')).toBeInTheDocument()
   })
 
   it('deve chamar as funções ao clicar nos botões', () => {

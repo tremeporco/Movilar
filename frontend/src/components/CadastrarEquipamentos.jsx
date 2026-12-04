@@ -36,30 +36,52 @@ function CadastrarEquipamentos({ onCriado }) {
   }
 
   return (
-    <form onSubmit={enviar}>
-      <h2>Novo equipamento</h2>
-      <input
-        value={nome}
-        onChange={(e) => setNome(e.target.value)}
-        placeholder="Nome do equipamento"
-      />
-      <input
-        value={categoria}
-        onChange={(e) => setCategoria(e.target.value)}
-        placeholder="Categoria"
-      />
-      <input
-        type="number"
-        min="0.01"
-        step="0.01"
-        value={preco}
-        onChange={(e) => setPreco(e.target.value)}
-        placeholder="Preço da diária"
-      />
-      <button disabled={enviando}>Cadastrar</button>
-      {enviando && <p>Enviando...</p>}
-      {erro && <p>Erro: {erro}</p>}
-      {criado && <p> Criado com id={criado._id} e nome={criado.nome}.</p>}
+    <form className="painel formulario-equipamento" onSubmit={enviar}>
+      <div className="titulo-painel">
+        <h2>Novo equipamento</h2>
+        <p>Preencha os dados para adicionar um item ao catálogo.</p>
+      </div>
+
+      <div className="campos">
+        <label className="campo">
+          Nome
+          <input
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            placeholder="Nome do equipamento"
+          />
+        </label>
+        <label className="campo">
+          Categoria
+          <input
+            value={categoria}
+            onChange={(e) => setCategoria(e.target.value)}
+            placeholder="Categoria"
+          />
+        </label>
+        <label className="campo">
+          Preço da diária
+          <input
+            type="number"
+            min="0.01"
+            step="0.01"
+            value={preco}
+            onChange={(e) => setPreco(e.target.value)}
+            placeholder="Preço da diária"
+          />
+        </label>
+      </div>
+
+      <button className="botao botao-principal enviar" type="submit" disabled={enviando}>
+        Cadastrar
+      </button>
+      {enviando && <p className="mensagem">Enviando...</p>}
+      {erro && <p className="mensagem mensagem-erro" role="alert">Erro: {erro}</p>}
+      {criado && (
+        <p className="mensagem mensagem-sucesso" role="status">
+          Equipamento cadastrado: {criado.nome}.
+        </p>
+      )}
     </form>
   )
 }

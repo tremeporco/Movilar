@@ -24,16 +24,20 @@ async function enviar(e) {
 }
 
   return (
-    <form onSubmit={enviar}>
-      <label>
+    <form className="painel formulario-equipamento formulario-edicao" onSubmit={enviar}>
+      <div className="titulo-painel">
+        <h2>Editar equipamento</h2>
+      </div>
+      <div className="campos">
+      <label className="campo">
         Nome
         <input value={nome} onChange={e => setNome(e.target.value)} />
       </label>
-      <label>
+      <label className="campo">
         Categoria
         <input value={categoria} onChange={e => setCategoria(e.target.value)} />
       </label>
-      <label>
+      <label className="campo">
         Preço
         <input
           type="number"
@@ -43,8 +47,11 @@ async function enviar(e) {
           onChange={e => setPreco(e.target.value)}
         />
       </label>
-      <button type="submit">Salvar</button>
-      <button type="button" onClick={onCancelar}>Cancelar</button>
+      </div>
+      <div className="acoes-formulario">
+        <button className="botao botao-principal" type="submit">Salvar</button>
+        <button className="botao botao-secundario" type="button" onClick={onCancelar}>Cancelar</button>
+      </div>
     </form>
   )
 }
