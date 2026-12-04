@@ -1,12 +1,12 @@
-// src/routes/equipamentos.routes.js
-import { validaId } from '../middlewares/validaId.js'
+// src/routes/v1/equipamentos.routes.js
+import { validaId } from '../../middlewares/validaId.js'
 import { Router } from 'express'
-import { equipamentoSchema, equipamentoPatchSchema } from '../schemas/equipamentos.schema.js'
+import { equipamentoSchema, equipamentoPatchSchema } from '../../schemas/v1/equipamentos.schema.js'
 import { listEquipamentos, getEquipamento, createEquipamento, updateEquipamento, deleteEquipamento, patchEquipamento } 
-from '../controllers/equipamentos.controller.js'
+from '../../controllers/v1/equipamentos.controller.js'
 
 const router = Router()
-import { valida } from '../middlewares/valida.js'
+import { valida } from '../../middlewares/valida.js'
 
 router.get('/', listEquipamentos)
 router.get('/:id', validaId, getEquipamento)

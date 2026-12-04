@@ -1,7 +1,7 @@
-// src/services/equipamentos.service.js
+// src/services/v1/equipamentos.service.js
 // Regras de negócio: aqui mora o que o SISTEMA decide.
 
-import { equipamentosModel } from '../models/equipamentos.model.js'
+import { equipamentosModel } from '../../models/equipamentos.model.js'
 
 export const equipamentosService = {
 async listEquipamentos(page, limit, q, sort, order) {

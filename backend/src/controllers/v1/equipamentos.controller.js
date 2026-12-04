@@ -1,8 +1,8 @@
-// src/controllers/equipamentos.controller.js
+// src/controllers/v1/equipamentos.controller.js
 
 // Coordena: recebe a requisição, chama o model e monta a resposta HTTP.
-import { equipamentosService } from '../services/equipamentos.service.js'
-import { equipamentoDTO } from '../dtos/equipamento.dto.js'
+import { equipamentosService } from '../../services/v1/equipamentos.service.js'
+import { equipamentoDTO } from '../../dtos/v1/equipamento.dto.js'
 
 export async function listEquipamentos(req, res, next) {
   try {
